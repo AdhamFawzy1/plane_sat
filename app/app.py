@@ -2,7 +2,7 @@ import pandas as pd
 import joblib
 from flask import Flask, request, render_template
 
-model=joblib.load(r'C:\Users\Mado\Desktop\palne_sat\models\plane_satisfaction_model (1).joblib')
+model=joblib.load(r'C:\Users\Mado\Desktop\plane_sat\models\plane_satisfaction_model (1).joblib')
 app=Flask(__name__)
 
 def prepare_data(data):
@@ -75,4 +75,4 @@ def predict():
 
     return render_template('index.html', prediction=result)
 
-app.run()
+app.run(debug=True, host='127.0.0.1', port=5000)
