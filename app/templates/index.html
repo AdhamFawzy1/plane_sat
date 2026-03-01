@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Airline Satisfaction Predictor</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #0f172a;
+    color: #f1f5f9;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 40px;
+    background: #1e293b;
+    border-radius: 20px;
+    box-shadow: 0 0 40px rgba(0,0,0,0.6);
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 35px;
+    font-weight: 600;
+    font-size: 28px;
+    letter-spacing: 1px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 18px;
+}
+
+input {
+    width: 100%;
+    padding: 10px 12px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    color: #f8fafc;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: #38bdf8;
+    outline: none;
+    box-shadow: 0 0 8px #38bdf8;
+}
+
+button {
+    grid-column: 1 / -1;
+    padding: 14px;
+    background: linear-gradient(135deg, #06b6d4, #3b82f6);
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(59,130,246,0.4);
+}
+
+.result {
+    margin-top: 25px;
+    padding: 15px;
+    text-align: center;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.satisfied {
+    background: rgba(34,197,94,0.2);
+    color: #22c55e;
+}
+
+.unsatisfied {
+    background: rgba(239,68,68,0.2);
+    color: #ef4444;
+}
+
+footer {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 13px;
+    color: #94a3b8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>✈ Airline Passenger Satisfaction</h1>
+
+    <form action="/predict" method="POST">
+        <div class="grid">
+
+            <input type="number" name="Age" placeholder="Age" required>
+            <input type="number" name="Class" placeholder="Class (0=Eco,1=Eco+,2=Business)" required>
+            <input type="number" name="Flight Distance" placeholder="Flight Distance" required>
+
+            <input type="number" name="Inflight wifi service" placeholder="Inflight WiFi (1-5)" required>
+            <input type="number" name="Departure/Arrival time convenient" placeholder="Time Convenient (1-5)" required>
+            <input type="number" name="Ease of Online booking" placeholder="Online Booking (1-5)" required>
+
+            <input type="number" name="Gate location" placeholder="Gate Location (1-5)" required>
+            <input type="number" name="Food and drink" placeholder="Food & Drink (1-5)" required>
+            <input type="number" name="Online boarding" placeholder="Online Boarding (1-5)" required>
+
+            <input type="number" name="Seat comfort" placeholder="Seat Comfort (1-5)" required>
+            <input type="number" name="Inflight entertainment" placeholder="Entertainment (1-5)" required>
+            <input type="number" name="On-board service" placeholder="On-board Service (1-5)" required>
+
+            <input type="number" name="Leg room service" placeholder="Leg Room (1-5)" required>
+            <input type="number" name="Baggage handling" placeholder="Baggage Handling (1-5)" required>
+            <input type="number" name="Checkin service" placeholder="Check-in (1-5)" required>
+
+            <input type="number" name="Inflight service" placeholder="Inflight Service (1-5)" required>
+            <input type="number" name="Cleanliness" placeholder="Cleanliness (1-5)" required>
+
+            <input type="number" name="Departure Delay in Minutes" placeholder="Departure Delay (Minutes)" required>
+            <input type="number" name="Arrival Delay in Minutes" placeholder="Arrival Delay (Minutes)" required>
+
+            <input type="number" name="Type of Travel_Business travel" placeholder="Business Travel (0/1)" required>
+            <input type="number" name="Customer Type_Loyal Customer" placeholder="Loyal Customer (0/1)" required>
+
+            <button type="submit">Predict Satisfaction</button>
+
+        </div>
+    </form>
+
+    {% if prediction %}
+        <div class="result {% if 'Satisfied' in prediction %}satisfied{% else %}unsatisfied{% endif %}">
+            {{ prediction }}
+        </div>
+    {% endif %}
+
+    <footer>
+        Machine Learning Project | Airline Satisfaction Model
+    </footer>
+</div>
+
+</body>
+</html>
